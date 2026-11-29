@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Teste Persistência Local</title>
+</head>
+
+<body>
+
+  <h1>Teste - Persistência Local</h1>
+
+  <pre id="resultado"></pre>
+
+  <script src="../js/ByteStream.js"></script>
+  <script src="../js/ArquivoProdutos.js"></script>
+  <script src="../js/localstorage.js"></script>
+
+  <script>
+
+    const saida = document.getElementById("resultado");
+
+    function escrever(texto) {
+      saida.textContent += texto + "\n";
+    }
+
+    function testar(condicao, descricao) {
+
+      if (!condicao) {
+        throw new Error(
+          "FALHOU - " + descricao
+        );
+      }
+
+      escrever(
+        "OK - " + descricao
+      );
+    }
+
+    try {
+
+      const persistencia =
+        new PersistenciaLocal(
+          "teste-tp4-produtos"
+        );
+
+      persistencia.limpar();
+
+      testar(
+        !persistencia.existe(),
+        "LocalStorage inicia vazio"
+      );
+
+      const arquivo =
+        new ArquivoProdutos();
+
+      arquivo.create({
+        nome: "Caneta",
+        descricao: "Azul",
+        preco: 2.5,
+        estoque: 100,
+        dataCadastro: "10/02/2025"
+      });
+
+      arquivo.create({
+        nome: "Caderno",
+        descricao: "200 folhas",
+        preco: 25.9,
+        estoque: 30,
+        dataCadastro: "15/03/2025"
+      });
+
+      persistencia.salvar(
+        arquivo.getBytes()
+      );
+
+      testar(
+        persistencia.existe(),
+        "vetor foi salvo no LocalStorage"
+      );
+
+      const bytesRecuperados =
+        persistencia.carregar();
+
+      testar(
+        bytesRecuperados instanceof Int8Array,
+        "dados foram recuperados como Int8Array"
+      );
+
+      const arquivoReaberto =
+        new ArquivoProdutos(
+          bytesRecuperados
+        );
+
+      testar(
+        arquivoReaberto.readAll().length === 2,
+        "arquivo recuperado possui dois produtos"
+      );
+
+      testar(
+        arquivoReaberto.read(1).nome === "Caneta",
+        "primeiro produto foi recuperado corretamente"
+      );
+
+      testar(
+        arquivoReaberto.read(2).nome === "Caderno",
+        "segundo produto foi recuperado corretamente"
+      );
+
+      const bruto =
+        localStorage.getItem(
+          "teste-tp4-produtos"
+        );
+
+      const armazenado =
+        JSON.parse(bruto);
+
+      testar(
+        Array.isArray(armazenado),
+        "LocalStorage contém um vetor"
+      );
+
+      testar(
+        armazenado.every(
+          valor => Number.isInteger(valor)
+        ),
+        "LocalStorage contém somente números inteiros"
+      );
+
+      testar(
+        !armazenado.some(
+          valor => typeof valor === "object"
+        ),
+        "nenhum objeto Produto foi armazenado"
+      );
+
+      escrever("");
+      escrever(
+        "TODOS OS TESTES DE PERSISTÊNCIA PASSARAM"
+      );
+
+      escrever("");
+      escrever(
+        "Bytes armazenados:"
+      );
+
+      escrever(bruto);
+
+    } catch (erro) {
+
+      escrever("");
+      escrever(
+        "ERRO: " + erro.message
+      );
+
+      console.error(erro);
+    }
+
+  </script>
+
+</body>
+</html>
