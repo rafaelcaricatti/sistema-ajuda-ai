@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CRUD em Bytes</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <div>
+      <h1>CRUD de Produtos em Bytes</h1>
+      <p>Veja como inclusão, consulta, alteração e exclusão de produtos acontecem dentro de um arquivo, byte a byte.</p>
+    </div>
+    <div id="estatisticas" class="estatisticas" aria-live="polite"></div>
+  </header>
+
+  <p id="mensagem" class="mensagem info" role="status" aria-live="polite">Comece incluindo um produto ou clique em "Incluir exemplos".</p>
+
+  <main class="layout">
+    <div class="coluna-esquerda">
+      <section id="painel-form" class="painel">
+        <h2 id="titulo-form">Incluir produto</h2>
+        <form id="form-produto" novalidate>
+          <label>Nome
+            <input id="nome" type="text" maxlength="60" autocomplete="off" required>
+          </label>
+          <label>Descrição
+            <input id="descricao" type="text" maxlength="200" autocomplete="off">
+          </label>
+          <div class="linha-campos">
+            <label>Preço (R$)
+              <input id="preco" type="number" min="0" step="0.01" inputmode="decimal" required>
+            </label>
+            <label>Estoque
+              <input id="estoque" type="number" min="0" step="1" inputmode="numeric" required>
+            </label>
+          </div>
+          <label>Data de cadastro
+            <input id="data" type="date" required>
+          </label>
+          <div class="botoes">
+            <button id="btn-salvar" type="submit" class="primario">Incluir</button>
+            <button id="btn-cancelar" type="button" class="secundario" hidden>Cancelar</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="painel">
+        <h2>Consultar</h2>
+        <form id="form-busca" class="busca">
+          <label class="oculto" for="campo-busca">Buscar por ID ou nome</label>
+          <input id="campo-busca" type="search" placeholder="ID (ex.: 2) ou parte do nome" autocomplete="off">
+          <button type="submit" class="primario">Buscar</button>
+          <button id="btn-limpar-busca" type="button" class="secundario" hidden>Limpar</button>
+        </form>
+      </section>
+
+      <section class="painel">
+        <h2>Produtos</h2>
+        <p id="legenda-tabela" class="legenda-tabela"></p>
+        <div class="tabela-rolagem">
+          <table id="tabela-produtos">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Preço</th>
+                <th>Estoque</th>
+                <th>Cadastro</th>
+                <th>Bytes</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="painel">
+        <h2>Arquivo</h2>
+        <div class="botoes">
+          <button id="btn-exemplos" type="button" class="secundario">Incluir exemplos</button>
+          <button id="btn-compactar" type="button" class="secundario">Compactar (exclusão física)</button>
+          <button id="btn-apagar" type="button" class="perigo">Apagar arquivo</button>
+        </div>
+        <p class="dica">O vetor de bytes é salvo no LocalStorage do navegador a cada operação, então os dados continuam aqui ao recarregar a página.</p>
+      </section>
+    </div>
+
+    <div class="coluna-direita">
+      <section class="painel">
+        <div class="cabecalho-visualizacao">
+          <h2>Vetor de bytes do arquivo</h2>
+          <div class="controles">
+            <label>Visão
+              <select id="sel-modo">
+                <option value="registros">Por registro</option>
+                <option value="continuo">Contínua (16 por linha)</option>
+              </select>
+            </label>
+            <label>Mostrar como
+              <select id="sel-formato">
+                <option value="hex">Hexadecimal</option>
+                <option value="dec">Decimal</option>
+                <option value="char">Caractere</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="formato-registro" aria-label="Formato de um registro">
+          <span class="byte t-cabecalho">cabeçalho 4B</span>
+          <span class="seta">→</span>
+          <span class="byte t-lapide lapide-ativa">lápide 1B</span>
+          <span class="byte t-tamanho">tamanho 2B</span>
+          <span class="byte t-id">id 4B</span>
+          <span class="byte t-nome">nome 2B+n</span>
+          <span class="byte t-descricao">descrição 2B+n</span>
+          <span class="byte t-preco">preço 4B</span>
+          <span class="byte t-estoque">estoque 4B</span>
+          <span class="byte t-dataCadastro">data 4B</span>
+        </div>
+
+        <ul class="legenda">
+          <li><span class="byte t-cabecalho"></span>Cabeçalho (último ID)</li>
+          <li><span class="byte t-lapide lapide-ativa"></span>Lápide ativa (' ')</li>
+          <li><span class="byte t-lapide lapide-excluida"></span>Lápide excluída ('*')</li>
+          <li><span class="byte t-tamanho"></span>Tamanho do registro</li>
+          <li><span class="byte t-id"></span>ID</li>
+          <li><span class="byte t-nome prefixo"></span>Nome</li>
+          <li><span class="byte t-descricao prefixo"></span>Descrição</li>
+          <li><span class="byte t-preco"></span>Preço</li>
+          <li><span class="byte t-estoque"></span>Estoque</li>
+          <li><span class="byte t-dataCadastro"></span>Data de cadastro</li>
+          <li><span class="byte t-livre"></span>Espaço livre</li>
+          <li><span class="byte t-id excluido"></span>Registro excluído</li>
+          <li><span class="byte t-id alterado-legenda"></span>Byte alterado na última operação</li>
+        </ul>
+        <p class="dica">Nos campos de texto, os 2 primeiros bytes (sublinhados) guardam o tamanho da string. Clique no título de um registro para alterá-lo.</p>
+
+        <div id="bytes" class="bytes"></div>
+        <div id="inspetor" class="inspetor" aria-live="polite"></div>
+      </section>
+
+      <section class="painel">
+        <h2>Histórico de operações</h2>
+        <ol id="historico" class="historico"></ol>
+      </section>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    TP4 · Algoritmos e Estruturas de Dados III · PUC Minas
+  </footer>
+
+  <script src="js/ByteStream.js"></script>
+  <script src="js/ArquivoProdutos.js"></script>
+  <script src="js/localstorage.js"></script>
+  <script src="js/VisualizacaoBytes.js"></script>
+  <script src="js/InterfaceProdutos.js"></script>
+</body>
+</html>

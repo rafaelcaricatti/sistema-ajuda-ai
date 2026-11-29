@@ -4,6 +4,8 @@ Trabalhos Práticos 1, 2 e 3 da disciplina **Algoritmos e Estruturas de Dados II
 
 O projeto implementa um sistema de perguntas e respostas em interface textual, com persistência em arquivos. O **TP1** trouxe o CRUD de usuários, o CRUD de perguntas, autenticação, recuperação de senha e o relacionamento 1:N entre usuários e perguntas. O **TP2** acrescentou a busca paginada das perguntas mais recentes, as respostas, as avaliações e o relacionamento N:N entre usuários e perguntas (ver a seção [TP2 – Relacionamento N:N](#tp2--relacionamento-nn)). O **TP3** conclui o sistema com a implementação do **Índice Invertido** sobre as palavras-chave das perguntas e a **busca ranqueada pelo modelo TF-IDF** (ver a seção [TP3 – Índice Invertido e Busca por Palavras-Chave](#tp3--índice-invertido-e-busca-por-palavras-chave)).
 
+> **TP4 – Visualização:** a página web com a visualização do CRUD de produtos em bytes e o relatório do TP4 estão na pasta [`TP4`](TP4/README.md).
+
 ## Participantes
 
 - **Rafael Caricatti**
