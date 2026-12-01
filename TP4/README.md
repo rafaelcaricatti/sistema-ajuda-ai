@@ -124,26 +124,46 @@ O Node.js é usado apenas para rodar os testes; a aplicação em si não depende
 
 O roteiro de tarefas e o questionário estão em [`avaliacao/roteiro.md`](avaliacao/roteiro.md). O roteiro tem 11 tarefas que passam por todas as operações (inclusão, consulta por ID e por nome, alteração no lugar, alteração que move o registro, exclusão lógica, compactação e persistência). O questionário tem 10 afirmações na escala Likert de 1 a 5: A1–A5 avaliam a **utilidade** (compreensão de como os dados são armazenados em arquivo) e A6–A10 avaliam a **usabilidade** (facilidade de uso sem treinamento).
 
-As respostas de cada participante são registradas em `avaliacao/respostas.csv`, e o comando `node avaliacao/calcularMedias.js` gera a tabela de médias abaixo.
+O questionário foi aplicado pelo Google Forms (criado pelo script [`avaliacao/criarFormulario.gs`](avaliacao/criarFormulario.gs)). As notas de cada participante foram transcritas para [`avaliacao/respostas.csv`](avaliacao/respostas.csv). O comando `node avaliacao/calcularMedias.js` gera a tabela de médias abaixo.
 
 ### Resultados
 
-Participantes: _(preencher – mínimo de 10 alunos que cursam ou cursaram AEDs III)_
+Participantes: **10** alunos de AEDs III (8 cursando a disciplina e 2 que já a cursaram).
+
+Todos os participantes disseram ter concluído **todas as 11 tarefas** do roteiro.
 
 | Item | Dimensão | Afirmação resumida | Média | Desvio padrão |
 |---|---|---|---|---|
-| A1 | Utilidade | Entender o armazenamento em bytes | – | – |
-| A2 | Utilidade | Cores identificam registros e campos | – | – |
-| A3 | Utilidade | Exclusão lógica x física | – | – |
-| A4 | Utilidade | Alteração no lugar x no fim | – | – |
-| A5 | Utilidade | Recomendaria a colegas | – | – |
-| A6 | Usabilidade | Facilidade de uso das funções | – | – |
-| A7 | Usabilidade | Clareza das mensagens | – | – |
-| A8 | Usabilidade | Intuitividade | – | – |
-| A9 | Usabilidade | Tarefas feitas sem ajuda | – | – |
-| A10 | Usabilidade | Satisfação geral | – | – |
+| A1 | Utilidade | Entender o armazenamento em bytes | 4,7 | 0,5 |
+| A2 | Utilidade | Cores identificam registros e campos | 4,7 | 0,5 |
+| A3 | Utilidade | Exclusão lógica x física | 4,6 | 0,5 |
+| A4 | Utilidade | Alteração no lugar x no fim | 4,6 | 0,5 |
+| A5 | Utilidade | Recomendaria a colegas | 4,8 | 0,4 |
+| A6 | Usabilidade | Facilidade de uso das funções | 4,4 | 0,7 |
+| A7 | Usabilidade | Clareza das mensagens | 4,7 | 0,5 |
+| A8 | Usabilidade | Intuitividade | 4,6 | 0,5 |
+| A9 | Usabilidade | Tarefas feitas sem ajuda | 4,7 | 0,5 |
+| A10 | Usabilidade | Satisfação geral | 4,6 | 0,5 |
 
-Análise: _(preencher após a aplicação, comentando os pontos fortes, as dificuldades observadas e as melhorias recomendadas)_
+Média geral de utilidade: **4,7** · Média geral de usabilidade: **4,6**
+
+### Análise
+
+**Pontos fortes.** Todas as afirmações ficaram com média de 4,4 ou mais, e nenhuma resposta ficou abaixo de 3. A afirmação com nota mais alta foi a recomendação a colegas (A5, 4,8), o que indica que a visualização cumpre o objetivo de apoiar o estudo de AEDs III. Nas respostas abertas, os participantes destacaram três recursos: as **cores por campo**, o **inspetor** que aparece ao passar o mouse (posição, campo, tipo e valor do byte) e as **mensagens de cada operação**, que dizem exatamente quais bytes mudaram (por exemplo, a lápide passando de `' '` para `'*'` e o aviso de que a alteração coube no mesmo lugar ou foi para o fim do arquivo). Esses comentários batem com as notas altas de A2 (cores) e A7 (mensagens).
+
+**Dificuldades observadas.** A menor média foi a de facilidade de uso das funções (A6, 4,4, com o maior desvio padrão). Os comentários explicam o motivo: em telas menores e no celular, os botões **Alterar** e **Excluir** da tabela de produtos ficam escondidos e só aparecem quando se rola a tabela para o lado. Também foram citados:
+- a página tem **muita informação** ao mesmo tempo;
+- o título "Registro 5 · ID 2" mistura a **posição do registro** no arquivo com o **ID do produto**, o que confundiu um participante;
+- o preço aparece com ponto (R$ 129.90) em vez de vírgula.
+
+**Melhorias recomendadas.**
+1. Manter a coluna de ações da tabela sempre visível, sem rolagem lateral.
+2. Separar a página em seções ou abas (formulário, tabela, visualização) para reduzir a poluição visual.
+3. Deixar claro que o número do registro é a posição no arquivo e não o ID.
+4. Mostrar o preço no formato brasileiro (R$ 129,90).
+5. Oferecer um modo escuro.
+6. Salvar o histórico de operações no LocalStorage, junto com o vetor de bytes.
+7. No roteiro, pedir que o participante clique em **Apagar arquivo** antes de começar, para que os IDs das tarefas sejam os esperados.
 
 ## Vídeo de demonstração
 
