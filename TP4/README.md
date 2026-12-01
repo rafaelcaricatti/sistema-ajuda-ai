@@ -167,7 +167,7 @@ Média geral de utilidade: **4,7** · Média geral de usabilidade: **4,6**
 
 ## Vídeo de demonstração
 
-_(adicionar o link do vídeo)_
+_(https://youtu.be/JtE11fGQ5Pk)_
 
 ## Checklist
 
